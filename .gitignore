@@ -1,19 +1,19 @@
+# Datos crudos de la EPHC (superan los 25 MB: se descargan del INE, ver README)
 data/raw/*
 !data/raw/.gitkeep
+
+# Dataset limpio: se versiona solo el que genera la Fase 1
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/dataset_fase1.parquet
+
+# Entorno y temporales
+.venv/
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
-.venv/
+.DS_Store
+~$*
 
 # Entrega local (no versionar)
 entregable/
-
-# Productos generados (figuras, PDFs, HTML, parquet)
-output/**
-!output/.gitkeep
-!output/figuras/
-!output/figuras/.gitkeep
-!output/tablas/
-!output/tablas/.gitkeep

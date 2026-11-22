@@ -7838,8 +7838,6 @@ a.anchor-link {
 </tbody>
 </table>
 <hr/>
-<<<<<<< Updated upstream:output/Fase1.html
-=======
 <h2 id="Por-qu%C3%A9-la-fuente-es-la-EPHC">Por qué la fuente es la EPHC<a class="anchor-link" href="#Por-qu%C3%A9-la-fuente-es-la-EPHC">¶</a></h2><p>El proyecto estudia la <strong>inasistencia escolar actual</strong> de adolescentes de 12 a 17 años y los <strong>motivos
 que declara el hogar</strong>. La Encuesta Permanente de Hogares Continua (EPHC) de la DGEEC pregunta cada año,
 con metodología estable, si la persona asiste (<strong>ED08</strong>) y, si no, por qué (<strong>ED10</strong>: <em>"¿Por qué no asiste
@@ -7847,7 +7845,6 @@ o dejó de asistir?"</em>). Esa es la información que permite distinguir causas
 o de interés personal.</p>
 <p>La unidad de análisis es la <strong>persona dentro de un hogar</strong>. El diseño muestral de la encuesta exige usar el
 factor de expansión (<code>FEX</code>) en todo cálculo descriptivo.</p>
->>>>>>> Stashed changes:output/Fase1_resultados.html
 </div>
 </div>
 </div>
@@ -7860,7 +7857,7 @@ factor de expansión (<code>FEX</code>) en todo cálculo descriptivo.</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="C%C3%B3mo-usar-este-notebook">Cómo usar este notebook<a class="anchor-link" href="#C%C3%B3mo-usar-este-notebook">¶</a></h3><ol>
 <li>Los CSV (<code>REG02_EPHC_ANUAL_2022.csv</code> … <code>_2025.csv</code>) van en <code>data/raw/</code>, sin modificar.</li>
-<li><code>Kernel → Restart &amp; Run All</code>. El notebook corre de principio a fin y regenera <code>output/dataset_fase1.parquet</code>.</li>
+<li><code>Kernel → Restart &amp; Run All</code>. El notebook corre de principio a fin y regenera <code>data/processed/dataset_fase1.parquet</code>.</li>
 <li>Debajo de cada gráfico (G1–G8) está la lectura que hicimos de ese resultado.</li>
 <li>Ninguna transformación se hace a mano. Todo queda documentado en la bitácora de limpieza (Etapa 3.6).</li>
 </ol>
@@ -7884,7 +7881,7 @@ factor de expansión (<code>FEX</code>) en todo cálculo descriptivo.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [67]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -7908,7 +7905,7 @@ factor de expansión (<code>FEX</code>) en todo cálculo descriptivo.</p>
 
 <span class="n">RAIZ</span>     <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span> <span class="k">if</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s1">'notebooks'</span> <span class="k">else</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">()</span>
 <span class="n">DIR_RAW</span>  <span class="o">=</span> <span class="n">RAIZ</span> <span class="o">/</span> <span class="s1">'data'</span> <span class="o">/</span> <span class="s1">'raw'</span>
-<span class="n">DIR_PROC</span> <span class="o">=</span> <span class="n">RAIZ</span> <span class="o">/</span> <span class="s1">'output'</span>
+<span class="n">DIR_PROC</span> <span class="o">=</span> <span class="n">RAIZ</span> <span class="o">/</span> <span class="s1">'data'</span> <span class="o">/</span> <span class="s1">'processed'</span>
 <span class="n">DIR_FIG</span>  <span class="o">=</span> <span class="n">RAIZ</span> <span class="o">/</span> <span class="s1">'output'</span> <span class="o">/</span> <span class="s1">'figuras'</span>
 <span class="n">DIR_TAB</span>  <span class="o">=</span> <span class="n">RAIZ</span> <span class="o">/</span> <span class="s1">'output'</span> <span class="o">/</span> <span class="s1">'tablas'</span>
 <span class="k">for</span> <span class="n">_d</span> <span class="ow">in</span> <span class="p">(</span><span class="n">DIR_RAW</span><span class="p">,</span> <span class="n">DIR_PROC</span><span class="p">,</span> <span class="n">DIR_FIG</span><span class="p">,</span> <span class="n">DIR_TAB</span><span class="p">):</span>
@@ -7937,7 +7934,7 @@ factor de expansión (<code>FEX</code>) en todo cálculo descriptivo.</p>
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Python: 3.11.2 | pandas: 3.0.6 | numpy: 2.4.6
-Raíz  : c:\Users\user\Desktop\FACULTAD\Data Science\MatiRepo\proyecto-ds-inasistencia-py
+Raíz  : C:\Users\user\Desktop\FACULTAD\Data Science\proyecto-ds-inasistencia-py
 </pre>
 </div>
 </div>
@@ -7948,7 +7945,7 @@ Raíz  : c:\Users\user\Desktop\FACULTAD\Data Science\MatiRepo\proyecto-ds-inasis
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [68]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -8140,7 +8137,7 @@ inasistencia declarados por los hogares.</p>
 </tr>
 <tr>
 <td style="text-align:center"><strong>OE4</strong></td>
-<td><strong>Construir</strong> un modelo de clasificación que estime la probabilidad de inasistencia escolar de un adolescente a partir de su zona, departamento, edad y sexo, comparándolo contra una línea base.</td>
+<td><strong>Construir</strong> un modelo de clasificación que estime la probabilidad de inasistencia escolar de un adolescente a partir de su zona, departamento, edad y sexo y de variables socioeconómicas del mismo registro (condición de actividad, pobreza e ingreso per cápita del hogar), comparándolo contra una línea base.</td>
 <td style="text-align:center"><strong>Fase 3 (predictiva)</strong></td>
 <td>Modelado y evaluación</td>
 </tr>
@@ -8155,6 +8152,14 @@ inasistencia declarados por los hogares.</p>
 <p>OE1 y OE2 se ejecutan íntegramente en esta fase. Las hipótesis preliminares de la sección 5.3 son el insumo
 directo de OE3 (Fase 2), y la selección de variables de la Etapa 3 define el espacio de atributos de OE4
 (Fase 3).</p>
+<blockquote>
+<p><strong>Nota (actualización en la Fase 3).</strong> La redacción original de OE4 solo mencionaba zona, departamento,
+edad y sexo. Por recomendación de la docente, para intentar mejorar el modelo de la Fase 3, se agregaron la
+condición de actividad, la pobreza y el ingreso per cápita del hogar, que están en el mismo REG02 y que la
+regresión logística de H5 (Fase 2) ya señalaba como posibles confusores omitidos. Siguiendo la lógica iterativa
+de CRISP-DM, la Fase 3 los incorpora como predictores; el motivo de inasistencia sigue excluido porque solo
+existe cuando el adolescente ya no asiste (fuga de información).</p>
+</blockquote>
 </div>
 </div>
 </div>
@@ -8239,7 +8244,7 @@ este proyecto no podrán extenderse a esa región y así se declarará en la con
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [69]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -8402,7 +8407,7 @@ nombres de campo entre años —a diferencia de lo que suele ocurrir con fuentes
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [70]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -8445,16 +8450,34 @@ nombres de campo entre años —a diferencia de lo que suele ocurrir con fuentes
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>REG02_EPHC_ANUAL_2022.csv        -&gt;  61,912 filas × 16 columnas   FEX dtype: float64
-REG02_EPHC_ANUAL_2023.csv        -&gt;  58,005 filas × 16 columnas   FEX dtype: float64
-REG02_EPHC_ANUAL_2024.csv        -&gt;  57,744 filas × 16 columnas   FEX dtype: float64
-REG02_EPHC_ANUAL_2025.csv        -&gt;  55,934 filas × 16 columnas   FEX dtype: int64
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>REG02_EPHC_ANUAL_2023.csv        -&gt;  58,005 filas × 16 columnas   FEX dtype: float64
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>REG02_EPHC_ANUAL_2024.csv        -&gt;  57,744 filas × 16 columnas   FEX dtype: float64
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>REG02_EPHC_ANUAL_2025.csv        -&gt;  55,934 filas × 16 columnas   FEX dtype: int64
 
 Panel unificado 2022–2025: 233,595 filas × 16 columnas
 </pre>
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[70]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8600,7 +8623,7 @@ Panel unificado 2022–2025: 233,595 filas × 16 columnas
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [71]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -8632,10 +8655,29 @@ Panel unificado 2022–2025: 233,595 filas × 16 columnas
         <span class="n">out</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">mask</span><span class="p">,</span> <span class="s1">'unidad'</span><span class="p">]</span> <span class="o">=</span> <span class="n">unidad</span>
     <span class="k">return</span> <span class="n">out</span>
 
+
+<span class="n">COLUMNAS_DICC_ES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'campo'</span><span class="p">:</span> <span class="s1">'campo'</span><span class="p">,</span>
+    <span class="s1">'tipo_detectado'</span><span class="p">:</span> <span class="s1">'tipo_detectado'</span><span class="p">,</span>
+    <span class="s1">'tipo_correcto'</span><span class="p">:</span> <span class="s1">'tipo_correcto'</span><span class="p">,</span>
+    <span class="s1">'descripcion'</span><span class="p">:</span> <span class="s1">'descripción'</span><span class="p">,</span>
+    <span class="s1">'unidad'</span><span class="p">:</span> <span class="s1">'unidad'</span><span class="p">,</span>
+    <span class="s1">'n_unicos'</span><span class="p">:</span> <span class="s1">'n_únicos'</span><span class="p">,</span>
+    <span class="s1">'rango_o_categorias'</span><span class="p">:</span> <span class="s1">'rango_o_categorías'</span><span class="p">,</span>
+    <span class="s1">'pct_faltantes'</span><span class="p">:</span> <span class="s1">'pct_faltantes'</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">guardar_diccionario</span><span class="p">(</span><span class="n">dicc</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">ruta</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Exporta con tildes correctas: UTF-8 con BOM para que Excel no las rompa."""</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">dicc</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">COLUMNAS_DICC_ES</span><span class="p">)</span>
+    <span class="n">out</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">ruta</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8-sig'</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
 <span class="n">META_ORIGINAL</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'UPM'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Unidad primaria de muestreo del diseño de la EPHC'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'NVIVI'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Número de vivienda dentro de la UPM'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'NHOGA'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Número de hogar dentro de la vivienda'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'AÑO'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Año calendario de la ronda de la encuesta (campo original)'</span><span class="p">,</span> <span class="s1">'año'</span><span class="p">),</span> <span class="s1">'DPTO'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica ordinal (código)'</span><span class="p">,</span> <span class="s1">'Departamento de residencia (código DGEEC 0–15)'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'AREA'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica (código)'</span><span class="p">,</span> <span class="s1">'Zona de residencia: 1 urbana, 6 rural'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'L02'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Número de línea / persona dentro del hogar'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'P02'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Edad en años cumplidos'</span><span class="p">,</span> <span class="s1">'años'</span><span class="p">),</span> <span class="s1">'P04'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica (código)'</span><span class="p">,</span> <span class="s1">'Relación con el hogar (filtro: miembro del hogar)'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'P06'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica (código)'</span><span class="p">,</span> <span class="s1">'Sexo: 1 hombre, 6 mujer'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'ED03'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica (código)'</span><span class="p">,</span> <span class="s1">'¿Sabe leer y escribir?'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'ED08'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica (código)'</span><span class="p">,</span> <span class="s1">'Nivel/modalidad al que asiste; 19 = no asiste'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'ED09'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica (código)'</span><span class="p">,</span> <span class="s1">'Sector de la institución (oficial, privado, subvencionado)'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'ED10'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica (código)'</span><span class="p">,</span> <span class="s1">'Motivo de no asistir o de haber dejado de asistir'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'FEX.2022'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'continuo'</span><span class="p">,</span> <span class="s1">'Factor de expansión muestral (FEX.2022 en 2022–2024; FACTOR unificado desde 2025)'</span><span class="p">,</span> <span class="s1">'personas'</span><span class="p">),</span> <span class="s1">'FACTOR'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'continuo'</span><span class="p">,</span> <span class="s1">'Factor de expansión 2025 (se renombra a FEX.2022 al cargar)'</span><span class="p">,</span> <span class="s1">'personas'</span><span class="p">),</span> <span class="s1">'anio_encuesta'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Año de la ronda, reconstruido al concatenar los tres CSV'</span><span class="p">,</span> <span class="s1">'año'</span><span class="p">)}</span>
 
 <span class="n">dicc_original</span> <span class="o">=</span> <span class="n">completar_diccionario</span><span class="p">(</span><span class="n">diccionario_datos</span><span class="p">(</span><span class="n">crudo</span><span class="p">),</span> <span class="n">META_ORIGINAL</span><span class="p">)</span>
-<span class="n">dicc_original</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">DIR_TAB</span> <span class="o">/</span> <span class="s1">'diccionario_datos_original.csv'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">dicc_original</span> <span class="o">=</span> <span class="n">guardar_diccionario</span><span class="p">(</span><span class="n">dicc_original</span><span class="p">,</span> <span class="n">DIR_TAB</span> <span class="o">/</span> <span class="s1">'diccionario_datos_original.csv'</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">dicc_original</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Diccionario original completado con tipo, descripción y unidad (referencia: diccionario_EPHC_ANUAL_2023.xls).'</span><span class="p">)</span>
 </pre></div>
@@ -8671,10 +8713,10 @@ Panel unificado 2022–2025: 233,595 filas × 16 columnas
 <th>campo</th>
 <th>tipo_detectado</th>
 <th>tipo_correcto</th>
-<th>descripcion</th>
+<th>descripción</th>
 <th>unidad</th>
-<th>n_unicos</th>
-<th>rango_o_categorias</th>
+<th>n_únicos</th>
+<th>rango_o_categorías</th>
 <th>pct_faltantes</th>
 </tr>
 </thead>
@@ -8874,7 +8916,7 @@ Panel unificado 2022–2025: 233,595 filas × 16 columnas
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [72]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -8921,7 +8963,7 @@ Unidad de análisis adoptada: PERSONA dentro de un HOGAR, observada en un AÑO d
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [73]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -9149,7 +9191,7 @@ Name: count, dtype: int64
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [74]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -9413,7 +9455,7 @@ Nada se edita a mano. Cada decisión queda registrada en la bitácora (sección 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [75]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -9457,7 +9499,7 @@ Nada se edita a mano. Cada decisión queda registrada en la bitácora (sección 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [76]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -9502,7 +9544,13 @@ Nada se edita a mano. Cada decisión queda registrada en la bitácora (sección 
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[01] 3.1 Tipos — Renombrado de columnas a nombres de trabajo legibles (16)
-[02] 3.1 Tipos — Mapeo de códigos numéricos a etiquetas legibles (zona, sexo, departamento, sector, motivo) (233,595)
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>[02] 3.1 Tipos — Mapeo de códigos numéricos a etiquetas legibles (zona, sexo, departamento, sector, motivo) (233,595)
 </pre>
 </div>
 </div>
@@ -9599,7 +9647,7 @@ Nada se edita a mano. Cada decisión queda registrada en la bitácora (sección 
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [77]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -9650,7 +9698,7 @@ Población representada (ponderada): 2,460,607 personas
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [78]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -9693,7 +9741,7 @@ De ellas, con motivo válido registrado: 1,912 (100.0 %)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [79]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -9798,7 +9846,7 @@ Name: factor_expansion, dtype: float64</pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [80]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -9915,7 +9963,7 @@ Verificación: tasa nacional de inasistencia (12-17), ponderada, por año de enc
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [81]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -9942,7 +9990,7 @@ Verificación: tasa nacional de inasistencia (12-17), ponderada, por año de enc
 <span class="n">META_FINAL</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'anio_encuesta'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Año de la ronda EPHC (2022–2025)'</span><span class="p">,</span> <span class="s1">'año'</span><span class="p">),</span> <span class="s1">'UPM'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Unidad primaria de muestreo'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'NVIVI'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Número de vivienda dentro de la UPM'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'NHOGA'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Número de hogar dentro de la vivienda'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'L02'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Número de línea / persona dentro del hogar'</span><span class="p">,</span> <span class="s1">'código'</span><span class="p">),</span> <span class="s1">'edad'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'entero'</span><span class="p">,</span> <span class="s1">'Edad en años cumplidos (universo 12–17)'</span><span class="p">,</span> <span class="s1">'años'</span><span class="p">),</span> <span class="s1">'sexo'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica nominal'</span><span class="p">,</span> <span class="s1">'Sexo declarado (Hombre / Mujer)'</span><span class="p">,</span> <span class="s1">'categoría'</span><span class="p">),</span> <span class="s1">'zona'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica nominal'</span><span class="p">,</span> <span class="s1">'Zona de residencia (Urbana / Rural)'</span><span class="p">,</span> <span class="s1">'categoría'</span><span class="p">),</span> <span class="s1">'departamento'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica nominal'</span><span class="p">,</span> <span class="s1">'Departamento de residencia (16 dptos. relevados)'</span><span class="p">,</span> <span class="s1">'categoría'</span><span class="p">),</span> <span class="s1">'sector'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica nominal'</span><span class="p">,</span> <span class="s1">'Sector de la institución a la que asiste; nulo si no asiste'</span><span class="p">,</span> <span class="s1">'categoría'</span><span class="p">),</span> <span class="s1">'asiste_actualmente'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'binaria'</span><span class="p">,</span> <span class="s1">'1 si asiste a educación formal; 0 si no asiste (ED08 = 19)'</span><span class="p">,</span> <span class="s1">'0/1'</span><span class="p">),</span> <span class="s1">'no_asiste'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'binaria'</span><span class="p">,</span> <span class="s1">'Variable objetivo: 1 = no asiste; 0 = asiste'</span><span class="p">,</span> <span class="s1">'0/1'</span><span class="p">),</span> <span class="s1">'motivo_inasistencia'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'categórica nominal'</span><span class="p">,</span> <span class="s1">'Motivo declarado (ED10); nulo si asiste'</span><span class="p">,</span> <span class="s1">'categoría'</span><span class="p">),</span> <span class="s1">'factor_expansion'</span><span class="p">:</span> <span class="p">(</span><span class="s1">'continuo'</span><span class="p">,</span> <span class="s1">'Factor de expansión (FEX.2022 / FACTOR); pondera cada estadístico'</span><span class="p">,</span> <span class="s1">'personas'</span><span class="p">)}</span>
 
 <span class="n">dicc_final</span> <span class="o">=</span> <span class="n">completar_diccionario</span><span class="p">(</span><span class="n">diccionario_datos</span><span class="p">(</span><span class="n">final</span><span class="p">),</span> <span class="n">META_FINAL</span><span class="p">)</span>
-<span class="n">dicc_final</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">DIR_TAB</span> <span class="o">/</span> <span class="s1">'diccionario_datos_final.csv'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">dicc_final</span> <span class="o">=</span> <span class="n">guardar_diccionario</span><span class="p">(</span><span class="n">dicc_final</span><span class="p">,</span> <span class="n">DIR_TAB</span> <span class="o">/</span> <span class="s1">'diccionario_datos_final.csv'</span><span class="p">)</span>
 <span class="n">display</span><span class="p">(</span><span class="n">dicc_final</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -10045,11 +10093,13 @@ Verificación: tasa nacional de inasistencia (12-17), ponderada, por año de enc
 <pre>Filas iniciales (todas las edades): 233,595
 Filas finales (universo 12-17 años)          : 24,316
 Población representada (ponderada)           : 2,460,607
-<<<<<<< Updated upstream:output/Fase1.html
-Dataset limpio guardado en: data\processed\dataset_fase1.parquet
-=======
-Dataset limpio guardado en: output/dataset_fase1.parquet
->>>>>>> Stashed changes:output/Fase1_resultados.html
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>Dataset limpio guardado en: data\processed\dataset_fase1.parquet
 </pre>
 </div>
 </div>
@@ -10077,10 +10127,10 @@ Dataset limpio guardado en: output/dataset_fase1.parquet
 <th>campo</th>
 <th>tipo_detectado</th>
 <th>tipo_correcto</th>
-<th>descripcion</th>
+<th>descripción</th>
 <th>unidad</th>
-<th>n_unicos</th>
-<th>rango_o_categorias</th>
+<th>n_únicos</th>
+<th>rango_o_categorías</th>
 <th>pct_faltantes</th>
 </tr>
 </thead>
@@ -10279,7 +10329,7 @@ real de la población.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [82]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -10427,7 +10477,7 @@ real de la población.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [83]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -10855,7 +10905,7 @@ real de la población.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [84]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -10901,7 +10951,7 @@ real de la población.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [85]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -11112,7 +11162,7 @@ real de la población.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [86]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -11129,11 +11179,7 @@ real de la población.</p>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Distribución de edad según condición de asistencia'</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">''</span><span class="p">);</span> <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Edad (años)'</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">DIR_FIG</span> <span class="o">/</span> <span class="s1">'03_edad_por_asistencia.png'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-<<<<<<< Updated upstream:output/Fase1.html
-<span class="nb">print</span><span class="p">(</span><span class="s1">'Los que no asisten son más grandes (15,8 vs 14,4). 1,1 </span><span class="si">% a</span><span class="s1"> los 12 y 18,5 </span><span class="si">% a</span><span class="s1"> los 17; en 2025, 0,7 % y 16,5 %. La escalera se mantiene.'</span><span class="p">)</span>
-=======
 <span class="nb">print</span><span class="p">(</span><span class="s1">'Los que no asisten son más grandes (15,8 vs 14,4). En 2022–2025: 1,1 </span><span class="si">% a</span><span class="s1"> los 12 y 18,5 </span><span class="si">% a</span><span class="s1"> los 17; en 2025, 0,7 % y 16,5 %. La escalera se mantiene.'</span><span class="p">)</span>
->>>>>>> Stashed changes:output/Fase1_resultados.html
 </pre></div>
 </div>
 </div>
@@ -11199,7 +11245,7 @@ real de la población.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>C:\Users\user\AppData\Local\Temp\ipykernel_19792\2265546515.py:11: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+<pre>C:\Users\user\AppData\Local\Temp\ipykernel_10840\3903926557.py:11: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
   ax.set_xticklabels(['Asiste', 'No asiste'])
 </pre>
 </div>
@@ -11213,7 +11259,7 @@ real de la población.</p>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Los que no asisten son más grandes (15,8 vs 14,4). 1,1 % a los 12 y 18,5 % a los 17; en 2025, 0,7 % y 16,5 %. La escalera se mantiene.
+<pre>Los que no asisten son más grandes (15,8 vs 14,4). En 2022–2025: 1,1 % a los 12 y 18,5 % a los 17; en 2025, 0,7 % y 16,5 %. La escalera se mantiene.
 </pre>
 </div>
 </div>
@@ -11235,7 +11281,7 @@ real de la población.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [87]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -11401,7 +11447,7 @@ Exploratorio (sobre frecuencias ponderadas, no el n muestral real): χ² = 111,4
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [88]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -11681,7 +11727,7 @@ Exploratorio (sobre frecuencias ponderadas, no el n muestral real): χ² = 111,4
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [89]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># ============================================================================</span>
@@ -11793,7 +11839,7 @@ oraciones inmediatamente debajo</strong>. Todas las cifras están ponderadas por
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [90]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># === G1 · Serie temporal — tasa de inasistencia por zona (2022-2025) ========</span>
@@ -11839,7 +11885,7 @@ oraciones inmediatamente debajo</strong>. Todas las cifras están ponderadas por
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [91]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># === G2 · Histograma — distribución de edad en el universo de análisis =====</span>
@@ -11883,7 +11929,7 @@ oraciones inmediatamente debajo</strong>. Todas las cifras están ponderadas por
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [92]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># === G3 · Diagrama de caja/violín — edad según condición de asistencia =====</span>
@@ -11905,7 +11951,7 @@ oraciones inmediatamente debajo</strong>. Todas las cifras están ponderadas por
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>C:\Users\user\AppData\Local\Temp\ipykernel_19792\3570236787.py:4: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
+<pre>C:\Users\user\AppData\Local\Temp\ipykernel_10840\3570236787.py:4: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator. Otherwise, ticks may be mislabeled.
   ax.set_xticklabels(['Asiste', 'No asiste'])
 </pre>
 </div>
@@ -11936,7 +11982,7 @@ oraciones inmediatamente debajo</strong>. Todas las cifras están ponderadas por
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [93]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># === G4 · Barras comparativas — tasa de inasistencia por departamento ======</span>
@@ -12122,7 +12168,7 @@ oraciones inmediatamente debajo</strong>. Todas las cifras están ponderadas por
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [94]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># === G5 · Mapa de calor — motivo de inasistencia según zona =================</span>
@@ -12169,7 +12215,7 @@ oraciones inmediatamente debajo</strong>. Todas las cifras están ponderadas por
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [95]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># === G6 · Barras — top motivos de inasistencia a nivel nacional ============</span>
@@ -12217,7 +12263,7 @@ oraciones inmediatamente debajo</strong>. Todas las cifras están ponderadas por
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [96]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># === G7 · Barras agrupadas — sector educativo por zona (entre quienes asisten) ===</span>
@@ -12262,7 +12308,7 @@ oraciones inmediatamente debajo</strong>. Todas las cifras están ponderadas por
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [97]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># === G8 · Dispersión — tasa de inasistencia vs. tamaño de la submuestra por departamento ===</span>
@@ -12449,24 +12495,9 @@ oraciones inmediatamente debajo</strong>. Todas las cifras están ponderadas por
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h1 id="6.-Conclusi%C3%B3n-de-la-Fase-1">6. Conclusión de la Fase 1<a class="anchor-link" href="#6.-Conclusi%C3%B3n-de-la-Fase-1">¶</a></h1><h3 id="6.1.-Principales-resultados-obtenidos">6.1. Principales resultados obtenidos<a class="anchor-link" href="#6.1.-Principales-resultados-obtenidos">¶</a></h3><p>El panel son 24.316 personas de 12 a 17 años en las EPHC 2022–2025 (unas 2,46 millones ponderadas). La tasa nacional es 7,4 % y sigue bajando: 8,5 % (2022) → 7,4 % (2024) → 6,3 % (2025).</p>
-<p>La brecha de zona no se da vuelta. En 2022–2025: 11,4 % rural vs 4,9 % urbana. En 2025: 10,4 % vs 4,4 %. Sigue más del doble, con la mejora concentrada en el campo (G1).</p>
-<p>En el mapa de 2022–2025, Itapúa, San Pedro y Canindeyú quedan ~11,6–11,9 % y Capital en 2,1 % (G4). En 2025 el máximo es Canindeyú (11,7 %) e Itapúa/San Pedro bajan a ~9 %; Misiones y Paraguarí suben. Ñeembucú n = 618 en 2022–2025; en 2025 n = 153.</p>
-<p>Por edad, 1,1 % a los 12 y 18,5 % a los 17 (G3). Varones 8,4 %, mujeres 6,5 %. De los que asisten, ~93 % oficial en el campo y ~75 % en la ciudad (G7).</p>
-<p>Motivos (G5, G6): en 2022–2025 mandan sin recursos (25,3 %), no quiere estudiar (23,2 %) y familia (20,4 %). En 2025 el 1.° es no quiere estudiar (27,1 %) y sin recursos cae a 16,9 %. “No hay institución cerca” sigue siendo casi solo rural (10,6 % vs 0,6 % en 2022–2025; 7,8 % vs 0 % en 2025).</p>
-<h3 id="6.2.-Respuesta-parcial-a-la-pregunta-de-investigaci%C3%B3n">6.2. Respuesta parcial a la pregunta de investigación<a class="anchor-link" href="#6.2.-Respuesta-parcial-a-la-pregunta-de-investigaci%C3%B3n">¶</a></h3><p>Con lo descriptivo, zona y departamento se asocian con la inasistencia, con magnitud grande, en todo 2022–2025. Los hogares no dan un único motivo: plata, no querer seguir y familia. La oferta (escuela lejos) es un tema del campo. El peso de esos motivos <strong>no es estable</strong> entre años: en 2025 gana “no quiere estudiar”, sobre todo en ciudad, y el ranking departamental de 2025 no copia el de 2022–2025.</p>
-<p>No cerrado: si las diferencias aguantan un test (H1–H4, H6), si “rural” es en realidad “departamento X” (H5), y si se puede anticipar el riesgo individual (Fase 3). No hay causalidad: no hay colegio identificado ni panel de las mismas personas.</p>
-<h3 id="6.3.-Limitaciones-detectadas-en-los-datos">6.3. Limitaciones detectadas en los datos<a class="anchor-link" href="#6.3.-Limitaciones-detectadas-en-los-datos">¶</a></h3><p>Boquerón y Alto Paraguay no aparecen en ninguno de los cuatro años. Ñeembucú 2025 es especialmente fino (n = 153). En 2025 el peso se llama <code>FACTOR</code> y viene más redondeado que <code>FEX.2022</code>; se unificó al cargar, pero no es el mismo formato de decimal. El motivo lo declara el hogar; que en 2025 suba “no quiere estudiar” puede ser cambio real o de cómo se responde. 2022–2025 no es un panel. El FEX acá pondera tasas, no errores estándar.</p>
-<h3 id="6.4.-Decisiones-que-condicionan-las-fases-siguientes">6.4. Decisiones que condicionan las fases siguientes<a class="anchor-link" href="#6.4.-Decisiones-que-condicionan-las-fases-siguientes">¶</a></h3><p>Universo 12–17, objetivo <code>no_asiste</code>. Descriptivos ponderados. 2025 entra al mismo panel, con <code>FACTOR</code> → <code>FEX.2022</code>. No imputar motivo. Fase 3: sin establecimiento; predictores zona, departamento, edad, sexo. Si se usa año de encuesta como feature, 2025 puede estar marcando un régimen distinto de motivos (H6), no solo un dummy más.</p>
-<h3 id="6.5.-Hip%C3%B3tesis-que-se-llevan-a-la-Fase-2">6.5. Hipótesis que se llevan a la Fase 2<a class="anchor-link" href="#6.5.-Hip%C3%B3tesis-que-se-llevan-a-la-Fase-2">¶</a></h3><ol>
-<li><strong>H1</strong> — rural &gt; urbana. Lo más estable, también en 2025.</li>
-<li><strong>H4</strong> — sube con la edad. Igual de estable.</li>
-<li><strong>H3</strong> — hay diferencias entre departamentos; el <em>quién está peor</em> en 2022–2025 no es idéntico al de 2025.</li>
-<li><strong>H2</strong> — zona × motivo agrupado no independientes.</li>
-<li><strong>H6</strong> — el mix de motivos de 2025 no es el mismo que el de 2022–2024.</li>
-<li><strong>H5</strong> — la brecha de zona sobrevive al controlar departamento, edad y sexo.</li>
-</ol>
-<p>Fase 3: target <code>no_asiste</code>. Línea base: “todos asisten” o logística solo con zona.</p>
+<h1 id="6.-Conclusi%C3%B3n-de-la-Fase-1">6. Conclusión de la Fase 1<a class="anchor-link" href="#6.-Conclusi%C3%B3n-de-la-Fase-1">¶</a></h1><p>El análisis del panel EPHC 2022–2025 (24.316 personas de 12 a 17 años, ~2,46 millones ponderadas) confirma una tasa nacional de inasistencia escolar decreciente (8,5 % → 7,4 % → 6,3 %), pero con una brecha rural-urbana persistente que no se cierra: más del doble en el campo (10,4 % vs 4,4 % en 2025). La inasistencia también crece fuertemente con la edad (1,1 % a los 12 años vs 18,5 % a los 17) y es algo mayor en varones que en mujeres.</p>
+<p>En cuanto a los motivos, “falta de recursos” y “no querer estudiar” dominan en el período 2022–2025, pero en 2025 el orden cambia: “no querer estudiar” pasa a ser la razón principal, mientras que la falta de institución cercana sigue siendo un problema casi exclusivamente rural.</p>
+<p>Con esto, zona, departamento y edad se confirman como variables asociadas fuertemente a la inasistencia, sin que pueda aún establecerse causalidad (no hay panel de las mismas personas ni identificación del colegio). Estas asociaciones y las hipótesis derivadas (H1–H6) quedan como base para las pruebas estadísticas formales de la Fase 2, y las variables zona, departamento, edad y sexo se establecen como predictores para el modelo de la Fase 3.</p>
 </div>
 </div>
 </div>

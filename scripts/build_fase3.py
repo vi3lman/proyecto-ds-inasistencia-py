@@ -60,9 +60,7 @@ C_POS, C_NEG, C_LINE = "#eb6834", "#2a78d6", "#52514e"
 
 def resolve_dataset() -> Path:
     for p in (
-        ROOT / "output" / "dataset_fase1.parquet",
         ROOT / "data" / "processed" / "dataset_fase1.parquet",
-        ROOT / "entregable" / "fase2" / "05_dataset_limpio" / "dataset_fase1.parquet",
     ):
         if p.exists() and p.stat().st_size > 0:
             return p
@@ -719,11 +717,13 @@ def write_notebook(ctx) -> Path:
 | **Partición** | Train 2022–2024 · Test **solo** 2025 (cronológica) |
 | **Semilla** | {SEMILLA} |
 
-**Cómo ejecutar.** Con `output/dataset_fase1.parquet` (generado en Fase 1): `Kernel → Restart & Run All`.
+**Cómo ejecutar.** Con `data/processed/dataset_fase1.parquet` (generado en Fase 1): `Kernel → Restart & Run All`.
 """))
     cells.append(md("""## 1. Correcciones a la Fase 2 y tarea predictiva
 
-No hay devolución escrita del docente en el repositorio. Se mantiene el puente Fase 2 → 3: predictores
+Por recomendación de la docente, para intentar mejorar el modelo, a los predictores demográficos y territoriales
+se agregaron tres variables socioeconómicas del mismo REG02 (condición de actividad, pobreza e ingreso per cápita),
+que la logística de H5 ya señalaba como posibles confusores omitidos. Puente Fase 2 → 3: predictores
 `zona`, `departamento`, `edad`, `sexo`, `condicion_actividad`, `pobreza`, `log_ipcm`;
 target `no_asiste`; partición cronológica; línea base = clase mayoritaria.
 
@@ -759,7 +759,7 @@ for d in (DIR_FIG, DIR_TAB, DIR_MOD):
     d.mkdir(parents=True, exist_ok=True)
 
 def resolve():
-    for p in (DIR_OUT/'dataset_fase1.parquet', RAIZ/'data'/'processed'/'dataset_fase1.parquet'):
+    for p in (RAIZ/'data'/'processed'/'dataset_fase1.parquet',):
         if p.exists() and p.stat().st_size > 0:
             return p
     raise FileNotFoundError('Falta dataset_fase1.parquet')

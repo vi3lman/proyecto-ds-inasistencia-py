@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Informe integrador — Tres fases</title>
+<style>
+@page { size: A4; margin: 16mm; @bottom-center { content: counter(page); font-size: 9pt; } }
+body { font-family: "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif; font-size: 10.5pt; line-height: 1.45; }
+h1 { font-size: 17pt; } h2 { font-size: 13pt; color:#1f4e79; border-bottom: 1.5px solid #1f4e79; }
+.cover { text-align:center; margin: 28px 0; }
+.box { background:#eef3f8; border-left:4px solid #1f4e79; padding:8px 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 9pt; }
+th, td { border: 1px solid #c9d4e0; padding: 4px; }
+th { background:#1f4e79; color:#fff; }
+.page-break { page-break-before: always; }
+</style></head><body>
+<div class="cover">
+  <p style="color:#1f4e79; letter-spacing:.08em; text-transform:uppercase; font-size:9pt;">Facultad Politécnica — Universidad Nacional de Asunción · Data Science</p>
+  <h1>Informe integrador</h1>
+  <p><strong>Inasistencia escolar en la adolescencia paraguaya (EPHC 2022–2025)</strong></p>
+  <p>Matías Morínigo · César Vielman · Iván Paredes<br>24 de octubre de 2026</p>
+</div>
+
+<h2>1. Pregunta y arco del proyecto</h2>
+<div class="box">¿En qué medida la zona y el departamento se asocian con la tasa de inasistencia de adolescentes
+de 12 a 17 años en Paraguay, y qué motivos declaran los hogares, entre 2022 y 2025?</div>
+<p>Tres fases: <strong>describir</strong> (F1), <strong>contrastar</strong> (F2) y <strong>predecir</strong> (F3)
+sobre el mismo universo EPHC.</p>
+
+<h2>2. Fase 1 — Qué muestran los datos</h2>
+<ul>
+  <li>Universo: 24.316 adolescentes 12–17; tasa muestral de inasistencia ≈ 7,9 % (ponderada ≈ 7,4 %).</li>
+  <li>Brecha rural–urbana visible; heterogeneidad departamental; escalera por edad; motivos económicos
+  dominantes, con oferta más rural.</li>
+  <li>Límite: sin Boquerón ni Alto Paraguay; motivo autorreportado.</li>
+</ul>
+
+<h2>3. Fase 2 — Qué se puede afirmar con evidencia</h2>
+<ul>
+  <li>Se rechazan las hipótesis nulas de H1–H6 (con ajuste por UPM y BH donde correspondía).</li>
+  <li>OR rural ≈ 2,3 controlando departamento, edad y sexo (no causal).</li>
+  <li>Edad, zona y departamento quedan como predictores prioritarios para la Fase 3.</li>
+</ul>
+
+<h2 class="page-break">4. Fase 3 — Qué predice el modelo</h2>
+<ul>
+  <li>Clasificación de <code>no_asiste</code>; train 2022–2024 / test 2025.</li>
+  <li>Modelo final: <strong>Random Forest</strong>. En 2025: F1 = 0.326, recall = 0.663,
+  precisión = 0.216, AUC-ROC = 0.819 (supera la línea base mayoritaria en F1/recall).</li>
+  <li>Con features económicas (actividad, pobreza, IPCM) mejora recall/F1 respecto al modelo solo demográfico.</li>
+</ul>
+
+<h2>5. Conclusión general</h2>
+<p>La inasistencia adolescente en Paraguay, en la cobertura EPHC disponible, se concentra en el campo, en
+ciertos departamentos y en las edades altas del rango 12–17, y se asocia con trabajo adolescente y
+restricción de ingresos. Esa lectura descriptiva se sostiene inferencialmente y aporta señal predictiva
+fuera de muestra. El modelo es una herramienta de <strong>priorización</strong>, no de sanción individual.
+Trabajo futuro: distancia a la escuela, pesos de diseño DGEEC y un segundo año de prueba cuando exista.</p>
+
+<h2>6. Entregables</h2>
+<table>
+<tr><th>Fase</th><th>Pieza</th></tr>
+<tr><td>1</td><td>Informe, notebook, diccionario, dataset limpio</td></tr>
+<tr><td>2</td><td>Informe, notebook, tabla de contrastes</td></tr>
+<tr><td>3</td><td>Informe, notebook, modelo .joblib, script de inferencia, este integrador</td></tr>
+</table>
+</body></html>

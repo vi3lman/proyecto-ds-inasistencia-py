@@ -1,0 +1,41 @@
+{
+  "best_model": "Random Forest",
+  "umbral": 0.39999999999999997,
+  "features": [
+    "edad",
+    "log_ipcm",
+    "zona",
+    "departamento",
+    "sexo",
+    "condicion_actividad",
+    "pobreza"
+  ],
+  "target": "no_asiste",
+  "test_year": 2025,
+  "seed": 42,
+  "best_params": {
+    "Logística": {
+      "C": 0.1,
+      "class_weight": "balanced",
+      "max_iter": 500,
+      "solver": "lbfgs"
+    },
+    "Random Forest": {
+      "class_weight": "balanced_subsample",
+      "max_depth": null,
+      "min_samples_leaf": 5,
+      "n_estimators": 200
+    },
+    "HistGradientBoosting": {
+      "learning_rate": 0.1,
+      "max_depth": 5,
+      "max_iter": 100,
+      "min_samples_leaf": 50
+    }
+  },
+  "cv_f1": {
+    "Logística": 0.3188418681839734,
+    "Random Forest": 0.36298189120690794,
+    "HistGradientBoosting": 0.330881169043878
+  }
+}

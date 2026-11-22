@@ -1,0 +1,7 @@
+﻿params,val_year,f1,auc
+"{'C': 0.1, 'class_weight': 'balanced', 'max_iter': 500, 'solver': 'lbfgs'}",2023,0.3223684210526316,0.8263152715690881
+"{'C': 0.1, 'class_weight': 'balanced', 'max_iter': 500, 'solver': 'lbfgs'}",2024,0.3153153153153153,0.8130117441126782
+"{'C': 1.0, 'class_weight': 'balanced', 'max_iter': 500, 'solver': 'lbfgs'}",2023,0.32142857142857145,0.8270651340072859
+"{'C': 1.0, 'class_weight': 'balanced', 'max_iter': 500, 'solver': 'lbfgs'}",2024,0.314,0.8128822942744907
+"{'C': 3.0, 'class_weight': 'balanced', 'max_iter': 500, 'solver': 'lbfgs'}",2023,0.32079021636876764,0.827102084914792
+"{'C': 3.0, 'class_weight': 'balanced', 'max_iter': 500, 'solver': 'lbfgs'}",2024,0.31384307846076964,0.8128757810750851

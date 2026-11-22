@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<title>Informe Fase 2 — Inferencia</title><style>
+@page { size: A4; margin: 18mm 16mm; @bottom-center { content: counter(page); font-size: 9pt; color: #555; } }
+body { font-family: "Source Sans 3","Segoe UI",Helvetica,Arial,sans-serif; font-size: 10.5pt; line-height: 1.45; color:#1a1a1a; max-width: 190mm; margin: 0 auto; }
+h1 { font-size: 17pt; margin: 0 0 6px; }
+h2 { font-size: 13pt; margin: 18px 0 8px; border-bottom: 1.5px solid #1f4e79; color:#1f4e79; page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 12px 0 6px; color:#2e5a88; page-break-after: avoid; }
+p, li { text-align: justify; }
+ol.toc { margin: 8px 0 16px 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 7.8pt; margin: 8px 0 12px; }
+th, td { border: 1px solid #c9d4e0; padding: 3px 4px; vertical-align: top; }
+th { background: #1f4e79; color: #fff; text-align: left; }
+tr:nth-child(even) td { background: #f4f7fa; }
+.fig { text-align: center; margin: 10px 0; page-break-inside: avoid; }
+.fig img { max-width: 100%; max-height: 68mm; }
+.caption { font-size: 9pt; font-style: italic; color: #333; }
+.cover { text-align: center; margin: 28px 0 20px; }
+.kicker { letter-spacing: .08em; text-transform: uppercase; font-size: 9pt; color: #1f4e79; }
+.box { background: #eef3f8; border-left: 4px solid #1f4e79; padding: 8px 12px; margin: 10px 0; }
+.small { font-size: 9pt; color: #444; }
+.page-break { page-break-before: always; }
+</style></head><body>
+<div class="cover">
+  <div class="kicker">Universidad — Facultad de Ingeniería · Data Science</div>
+  <h1>Informe de Fase 2 — Análisis inferencial</h1>
+  <p><strong>Inasistencia escolar en la adolescencia paraguaya</strong><br>
+  Contrastes H1–H6 · EPHC 2022–2025 · adolescentes de 12 a 17 años</p>
+  <p class="small"><strong>Integrantes:</strong> Matías Morínigo · César Vielman · Iván Paredes<br>
+  Fase 2 · versión corregida tras la devolución · α = 0.05 declarado <em>a priori</em></p>
+</div>
+
+<h2>Índice</h2>
+<ol class="toc">
+  <li>Correcciones aplicadas</li>
+  <li>Pregunta, nivel de significancia, hipótesis y pruebas declaradas</li>
+  <li>Datos, ponderación y supuestos generales</li>
+  <li>Resultados e interpretación por hipótesis</li>
+  <li>Tabla resumen y comparaciones múltiples</li>
+  <li>Conclusión de la Fase 2</li>
+  <li>Reproducibilidad y uso de IA</li>
+</ol>
+
+<h2>1. Correcciones aplicadas</h2>
+<table>
+<tr><th>N.°</th><th>Observación de la devolución</th><th>Corrección</th></tr>
+<tr><td>1</td><td>H1: “h = 0.24, efecto grande”</td><td>h = 0.24 es <strong>pequeño</strong> según Cohen (0.2 / 0.5 / 0.8). Se agrega la razón de tasas: la tasa rural es 2.30 veces la urbana.</td></tr>
+<tr><td>2</td><td>Verificación de supuestos incompleta</td><td>Supuestos verificados antes de cada prueba: n·p (H1); mínimo esperado y % de celdas &lt; 5 (H2, H3, H6); monotonía (H4); EPV, separación, VIF y linealidad de la edad en el logit (H5). Se explica por qué Shapiro, Levene y Q-Q no aplican a variables categóricas, y se usan Shapiro y Q-Q sobre la distribución bootstrap de Δp, donde sí corresponden.</td></tr>
+<tr><td>3</td><td>Independencia sin tratar</td><td>ICC y efecto de diseño por hogar y por UPM. Sensibilidad con errores estándar agrupados por UPM en H1, H4 y H5.</td></tr>
+<tr><td>4</td><td>Reproducibilidad</td><td>El notebook calcula la tabla y las figuras (no lee archivos guardados), usa la corrección BH y lee el dataset limpio de la Fase 1 desde <code>data/processed/</code>. Se eliminó el script generador.</td></tr>
+<tr><td>5</td><td>Tabla resumen incompleta</td><td>Columnas de supuestos verificados e IC 95 % para las seis pruebas. gl de H1, H4 y H5. Test global de razón de verosimilitud del logit.</td></tr>
+<tr><td>6</td><td>H6 no respaldada por los residuos</td><td>Residuos de Pearson y ajustados, con umbrales 1.96 y Bonferroni. Lectura reescrita. Análisis del confusor zona.</td></tr>
+<tr><td>7</td><td>Números ponderados y sin ponderar mezclados</td><td>Tabla comparativa (§3.1). F2-3 rotula ambas medias. Las cifras del texto son las exactas de la salida.</td></tr>
+<tr><td>8–13</td><td>Justificación de pruebas, post hoc de H3, BH, redacción causal, Chaco, interpretación de figuras</td><td>Justificación razonada por prueba. 15 comparaciones contra Capital con BH. Explicación de BH y del total de pruebas. Redacción asociativa. Limitación del Chaco. Interpretación bajo cada figura.</td></tr>
+</table>
+
+<h2>2. Pregunta, nivel de significancia, hipótesis y pruebas declaradas</h2>
+<div class="box">¿En qué medida la zona de residencia (urbana/rural) y el departamento se asocian con la tasa de
+inasistencia escolar de los adolescentes de 12 a 17 años en Paraguay, y qué motivos declaran los hogares para
+explicar esa inasistencia, entre 2022 y 2025?</div>
+<p>Nivel de significancia fijado <em>antes</em> de correr las pruebas: <strong>α = 0.05</strong>.</p>
+<table>
+<tr><th>H</th><th>H₀ (formal)</th><th>Hₐ (formal)</th><th>Lenguaje natural</th><th>Prueba y justificación</th></tr>
+<tr><td>H1</td><td>p<sub>rural</sub> ≤ p<sub>urbana</sub></td><td>p<sub>rural</sub> &gt; p<sub>urbana</sub></td><td>La inasistencia es mayor en el campo.</td><td>z de dos proporciones, unilateral: desenlace binario, 2 grupos independientes, n grandes.</td></tr>
+<tr><td>H2</td><td>zona ⊥ motivo</td><td>asociados</td><td>Los motivos difieren según la zona.</td><td>χ² de independencia 2×5: dos variables nominales.</td></tr>
+<tr><td>H3</td><td>p<sub>1</sub> = … = p<sub>16</sub></td><td>al menos uno difiere</td><td>Hay heterogeneidad departamental.</td><td>χ² de homogeneidad 16×2 y post hoc contra Capital: desenlace binario, 16 grupos. ANOVA y Kruskal no aplican a un desenlace binario.</td></tr>
+<tr><td>H4</td><td>ρ ≤ 0</td><td>ρ &gt; 0</td><td>La inasistencia aumenta con la edad.</td><td>ρ de Spearman, unilateral: edad ordinal, sin supuesto de normalidad.</td></tr>
+<tr><td>H5</td><td>OR<sub>rural</sub> = 1 | dpto., edad, sexo</td><td>OR<sub>rural</sub> ≠ 1</td><td>La brecha rural persiste al controlar.</td><td>Regresión logística múltiple: desenlace binario y varios predictores, para controlar el confusor departamento.</td></tr>
+<tr><td>H6</td><td>período ⊥ motivo</td><td>asociados</td><td>El mix de motivos de 2025 difiere.</td><td>χ² 2×5 y residuos ajustados: dos variables nominales; los residuos identifican qué motivo cambia.</td></tr>
+</table>
+<p><strong>Pruebas declaradas de antemano:</strong></p>
+<ul>
+  <li>5 en la familia principal, con BH: H1, H2, H3, H4 y H6;</li>
+  <li>1 modelo de control: H5;</li>
+  <li>15 comparaciones post hoc de H3, con BH propia;</li>
+  <li>5 residuos de H6, con umbral de Bonferroni;</li>
+  <li>2 diagnósticos de supuestos: Shapiro sobre el bootstrap y LR de linealidad;</li>
+  <li>5 análisis de sensibilidad: EE agrupados por UPM en H1, H4 y H5, logit ponderado y LR condicional en H6.</li>
+</ul>
+<p>Familias del repertorio cubiertas:</p>
+<ul>
+  <li>dos proporciones;</li>
+  <li>asociación entre categóricas;</li>
+  <li>tres o más grupos;</li>
+  <li>significancia de una correlación;</li>
+  <li>efecto controlando otras variables;</li>
+  <li>IC bootstrap.</li>
+</ul>
+
+<h2>3. Datos, ponderación y supuestos generales</h2>
+<h3>3.1 Dataset y ponderación</h3>
+<p>Se usa el dataset limpio de la Fase 1 (<code>data/processed/dataset_fase1.parquet</code>): 24.316 adolescentes,
+1.912 de ellos no asisten, 16 departamentos.</p>
+<p>La Fase 1 describe a la <em>población</em>, así que pondera por el factor de expansión. Las pruebas de esta fase suponen
+un muestreo de personas de la <em>muestra</em> y se calculan sin ponderar: ponderar un χ² “a mano” inflaría n a millones
+y los p-valores perderían sentido.</p>
+<table>
+<tr><th></th><th>n muestral</th><th>Tasa sin ponderar (Fase 2)</th><th>Tasa ponderada (Fase 1)</th></tr>
+<tr><td>Nacional</td><td>24.316</td><td>7.86 %</td><td>7.44 %</td></tr>
+<tr><td>Rural</td><td>11.242</td><td>11.30 %</td><td>11.43 %</td></tr>
+<tr><td>Urbana</td><td>13.074</td><td>4.91 %</td><td>4.88 %</td></tr>
+</table>
+<p>La diferencia nacional (0.42 pp) se debe a que la muestra tiene relativamente más adolescentes rurales; dentro de cada
+zona las tasas casi coinciden. Todas las cifras de este informe son muestrales, sin ponderar, salvo que se indique otra
+cosa.</p>
+
+<h3>3.2 Por qué no Shapiro, Levene ni Q-Q sobre los datos</h3>
+<p>Esas pruebas comprueban la normalidad y la igualdad de varianzas de una <em>variable continua</em>, que son supuestos de
+la t y del ANOVA. Aquí el desenlace es binario y los predictores son categóricos:</p>
+<ul>
+  <li>una variable 0/1 nunca es normal;</li>
+  <li>la varianza de una proporción queda fijada por p, así que no hay varianzas libres que comparar.</li>
+</ul>
+<p>Se verifican en cambio los supuestos propios de cada prueba:</p>
+<ul>
+  <li>n·p ≥ 10 en la z;</li>
+  <li>la regla de Cochran en el χ²;</li>
+  <li>la monotonía en Spearman;</li>
+  <li>EPV, separación, VIF y linealidad en el logit.</li>
+</ul>
+<p>Shapiro y Q-Q se aplican donde sí corresponden: a la distribución bootstrap de Δp, que es continua.</p>
+
+<h3>3.3 Independencia de las observaciones</h3>
+<p>La EPHC es una muestra por conglomerados: hay hermanos en un mismo hogar y las UPM se repiten entre años porque el
+panel es rotativo.</p>
+<ul>
+  <li><strong>Hogar:</strong> el 37.7 % de los adolescentes comparte hogar con otro adolescente (ICC = 0.23). Como los
+  hogares son chicos, el efecto de diseño es de 1.06.</li>
+  <li><strong>UPM:</strong> ICC = 0.11 con 13.4 adolescentes por UPM, lo que da un <strong>efecto de diseño ≈ 2.3</strong>.
+  Los 24.316 casos equivalen a unos 10.400 independientes.</li>
+</ul>
+<p>Los errores estándar ingenuos están subestimados, y eso explica p-valores como 10⁻²⁵⁶. Por eso H1, H4 y H5 se
+reestiman con errores estándar agrupados por UPM.</p>
+
+<h2 class="page-break">4. Resultados e interpretación por hipótesis</h2>
+
+<h3>H1 — Zona rural vs urbana</h3>
+<div class="fig"><img src="figuras/F2_1_tasa_zona.png" alt="Tasa de inasistencia por zona">
+<div class="caption">F2-1. La tasa rural (11.3 %) más que duplica a la urbana (4.9 %), y los IC de Wilson están lejos de superponerse.</div></div>
+<div class="fig"><img src="figuras/F2_1b_qq_bootstrap.png" alt="Normalidad de Δp bootstrap">
+<div class="caption">F2-1b. Las 2000 réplicas bootstrap de Δp son simétricas y siguen la recta normal (Shapiro W = 0.9992, p = 0.62): la aproximación normal de la prueba z es válida.</div></div>
+<p><strong>Supuestos.</strong> n·p y n·(1−p) ≥ 10 en ambos grupos (mínimo 642). Distribución bootstrap de Δp normal.</p>
+<p><strong>Resultado.</strong> Δp = 6.4 pp; z = 18.45, p = 2.8·10⁻⁷⁶. IC 95 % de Wald [5.7, 7.1] pp; IC bootstrap
+[5.7, 7.1] pp: los dos intervalos coinciden.</p>
+<p><strong>Tamaño del efecto.</strong> h de Cohen = 0.24, que es <strong>pequeño</strong>. La medida h trabaja en escala
+arcoseno, y con tasas bajas la distancia es chica aunque la brecha relativa sea grande. En términos relativos, la tasa
+rural es <strong>2.30 veces</strong> la urbana (IC 95 % [2.10, 2.52]).</p>
+<p><strong>Sensibilidad.</strong> Con EE agrupado por UPM, el EE crece ×1.79 y el IC pasa a [5.2, 7.6] pp (z = 10.4).
+<strong>Se rechaza H₀.</strong></p>
+
+<h3>H2 — Motivo agrupado × zona</h3>
+<div class="fig"><img src="figuras/F2_2_motivo_zona.png" alt="Motivo por zona">
+<div class="caption">F2-2. El motivo económico predomina en ambas zonas (36–38 %). “Oferta” representa el 15.3 % de los no asistentes rurales y apenas el 0.9 % de los urbanos.</div></div>
+<p><strong>Supuestos.</strong> Mínimo esperado = 60.8; ninguna celda &lt; 5.</p>
+<p><strong>Resultado.</strong> χ² = 116.83, gl = 4, p = 2.5·10⁻²⁴. V de Cramér = 0.247 (IC bootstrap [0.220, 0.278]),
+una asociación débil a moderada.</p>
+<p><strong>Lectura.</strong> Los residuos ajustados indican qué celdas contribuyen más al estadístico: Oferta rural +9.7,
+y “Otro” (−5.0) y “Personal” (−3.3) por debajo de lo esperado en lo rural. <strong>Se rechaza H₀.</strong></p>
+
+<h3>H3 — Heterogeneidad departamental</h3>
+<div class="fig"><img src="figuras/F2_3_tasa_departamento.png" alt="Tasa por departamento">
+<div class="caption">F2-3. Gradiente de 1.9 % (Capital) a 12.4 % (Itapúa). Los IC del centro se superponen. Las líneas marcan la media muestral sin ponderar (7.9 %) y la ponderada de la Fase 1 (7.4 %).</div></div>
+<p><strong>Alcance.</strong> 16 de los 18 departamentos: Boquerón y Alto Paraguay no están en la muestra.</p>
+<p><strong>Supuestos.</strong> Mínimo esperado = 48.6; ninguna celda &lt; 5.</p>
+<p><strong>Resultado.</strong> χ² = 325.13, gl = 15, p = 3.3·10⁻⁶⁰. V = 0.116 (IC [0.108, 0.128]), una asociación débil.</p>
+<p><strong>Post hoc.</strong> Cada departamento contra Capital, con BH sobre 15 comparaciones: los 15 tienen una tasa mayor
+que Capital. Las diferencias van de +2.0 pp (Paraguarí, h = 0.12) a +10.5 pp (Itapúa, h = 0.44). Las tasas más altas
+son las de Itapúa 12.4 %, Guairá 11.5 %, Canindeyú 10.5 %, Amambay 10.4 % y San Pedro 10.3 %. <strong>Se rechaza
+H₀.</strong></p>
+
+<h3>H4 — Edad e inasistencia</h3>
+<div class="fig"><img src="figuras/F2_4_edad.png" alt="Tasa por edad">
+<div class="caption">F2-4. La tasa crece en cada año de edad, de 1.2 % a los 12 a 19.4 % a los 17. Los IC no se superponen entre edades consecutivas.</div></div>
+<p><strong>Supuestos.</strong> Escala ordinal; relación monótona (verificada); empates resueltos con rangos promedio.</p>
+<p><strong>Resultado.</strong> ρ = 0.217 (IC 95 % [0.204, 0.229]), t = 34.6, gl = 24.314, p = 2.7·10⁻²⁵⁶. Con EE agrupado
+por UPM, IC [0.201, 0.232].</p>
+<p><strong>Lectura.</strong> |ρ| es pequeño, porque está acotado cuando una variable es binaria, pero la escalera de 1.2 %
+a 19.4 % es de gran relevancia práctica. <strong>Se rechaza H₀.</strong></p>
+
+<h3>H5 — Brecha rural ajustada</h3>
+<div class="fig"><img src="figuras/F2_5_or_logistica.png" alt="Odds ratios">
+<div class="caption">F2-5. OR rural ≈ 2.3, edad ≈ 1.75 por año y mujer ≈ 0.74. Los IC agrupados por UPM (naranja) son más anchos, pero ninguno cruza el 1.</div></div>
+<p><strong>Supuestos.</strong></p>
+<ul>
+  <li>EPV = 106.</li>
+  <li>Sin separación: el mínimo es 28 eventos, en Capital.</li>
+  <li>VIF rural = 1.26 y VIF máximo = 3.06.</li>
+  <li>Linealidad de la edad: el LR entre edad lineal y categórica da χ² = 11.22, gl = 4, p = 0.024. La curvatura es leve,
+  y el OR rural no cambia (2.302 con edad lineal frente a 2.300 con edad categórica).</li>
+</ul>
+<p><strong>Resultado.</strong> Test global LR χ² = 1862.4, gl = 18, p &lt; 10⁻³⁰⁰; pseudo-R² = 0.139. <strong>OR rural =
+2.30</strong> (IC [2.06, 2.58]), con Wald χ²(1) = 213.3 y p = 2.6·10⁻⁴⁸.</p>
+<p><strong>Sensibilidad.</strong></p>
+<ul>
+  <li>EE agrupado por UPM: IC [1.93, 2.74], p ≈ 10⁻²⁰.</li>
+  <li>Modelo ponderado por el factor de expansión: OR = 2.23, IC [1.84, 2.70].</li>
+</ul>
+<p><strong>Lectura.</strong> La brecha rural no se explica solo por el departamento, que era el confusor principal, ni por
+la edad o el sexo. <em>No es causalidad</em>: faltan el ingreso, el trabajo adolescente y la distancia a la escuela.
+<strong>Se rechaza H₀.</strong></p>
+
+<h3>H6 — Mix de motivos 2025 vs 2022–2024</h3>
+<div class="fig"><img src="figuras/F2_6_motivo_periodo.png" alt="Motivos por período">
+<div class="caption">F2-6. Solo la baja de “Económico” (r = −2.63) y la suba de “Otro” (r = +3.12) superan el umbral de Bonferroni (**).</div></div>
+<p><strong>Supuestos.</strong> Mínimo esperado = 38.6; ninguna celda &lt; 5.</p>
+<p><strong>Resultado.</strong> χ² = 20.31, gl = 4, p = 4.3·10⁻⁴. V = 0.103 (IC [0.068, 0.156]), una asociación débil.</p>
+<table>
+<tr><th>Motivo</th><th>2022–24</th><th>2025</th><th>Cambio</th><th>Residuo de Pearson</th><th>Residuo ajustado</th><th>¿Supera Bonferroni (2.58)?</th></tr>
+<tr><td>Económico</td><td>39.0 %</td><td>31.9 %</td><td>−7.1 pp</td><td>−1.84</td><td>−2.63</td><td>Sí</td></tr>
+<tr><td>Familiar</td><td>18.4 %</td><td>19.4 %</td><td>+0.9 pp</td><td>+0.35</td><td>+0.43</td><td>No</td></tr>
+<tr><td>Oferta</td><td>11.2 %</td><td>7.6 %</td><td>−3.6 pp</td><td>−1.79</td><td>−2.13</td><td>No</td></tr>
+<tr><td>Otro</td><td>8.4 %</td><td>13.5 %</td><td>+5.1 pp</td><td>+2.64</td><td>+3.12</td><td>Sí</td></tr>
+<tr><td>Personal</td><td>23.0 %</td><td>27.7 %</td><td>+4.7 pp</td><td>+1.52</td><td>+1.97</td><td>No</td></tr>
+</table>
+<p><strong>Residuos de Pearson y ajustados.</strong> El residuo de Pearson tiene varianza menor que 1 bajo H₀, por lo que
+compararlo con ±1.96 es conservador. El residuo ajustado corrige esa varianza y sigue una N(0,1). Con los residuos
+ajustados y el umbral de Bonferroni, se sostienen la <strong>baja de “Económico”</strong> y la <strong>suba de
+“Otro”</strong>. La suba de “Personal” (+1.97) <strong>no se sostiene</strong>, porque no supera el umbral corregido.</p>
+<p><strong>Confusor zona.</strong> La proporción rural entre los no asistentes apenas cambia (67.0 % → 64.5 %), y dentro
+de la zona rural “Oferta” también baja (16.2 % → 11.8 %). El modelo log-lineal muestra que la asociación período–motivo
+persiste condicionando en la zona (G² = 18.06, gl = 4, p = 0.0012): el cambio en la mezcla de zonas no la explica.
+<strong>Se rechaza H₀</strong>. Como 2025 es un solo año, no puede afirmarse que sea una tendencia.</p>
+
+<h2 class="page-break">5. Tabla resumen y comparaciones múltiples</h2>
+<table>
+<tr><th>H</th><th>Prueba</th><th>Supuestos verificados</th><th>Estadístico</th><th>gl</th><th>p</th><th>p BH</th><th>IC 95 %</th><th>Tamaño del efecto</th><th>Decisión</th></tr>
+<tr><td>H1</td><td>z de 2 proporciones (unilateral)</td><td>n·p ≥ 10 (mín. 642); Δp bootstrap normal (Shapiro p = 0.62); sensibilidad UPM</td><td>z = 18.45</td><td>— (z ~ N(0,1))</td><td>2.8e-76</td><td>6.9e-76</td><td>Δp Wald [0.0569, 0.0708]; bootstrap [0.0569, 0.0710]</td><td>h = 0.24 (pequeño); Δp = 6.4 pp; RR = 2.30</td><td>Se rechaza H₀</td></tr>
+<tr><td>H2</td><td>χ² de independencia 2×5</td><td>mín. esperado 60.8; 0 % celdas &lt; 5</td><td>χ² = 116.83</td><td>4</td><td>2.5e-24</td><td>3.2e-24</td><td>V [0.220, 0.278]</td><td>V = 0.247</td><td>Se rechaza H₀</td></tr>
+<tr><td>H3</td><td>χ² de homogeneidad 16×2 + post hoc BH</td><td>mín. esperado 48.6; 0 % celdas &lt; 5</td><td>χ² = 325.13</td><td>15</td><td>3.3e-60</td><td>5.5e-60</td><td>V [0.108, 0.128]; Wilson por dpto.</td><td>V = 0.116</td><td>Se rechaza H₀</td></tr>
+<tr><td>H4</td><td>ρ de Spearman (unilateral)</td><td>ordinal; monótona; empates con rangos promedio</td><td>ρ = 0.217 (t = 34.6)</td><td>24.314</td><td>2.7e-256</td><td>1.4e-255</td><td>ρ [0.204, 0.229]</td><td>ρ = 0.217; 1.2 % → 19.4 %</td><td>Se rechaza H₀</td></tr>
+<tr><td>H5</td><td>Logística múltiple</td><td>EPV 106; sin separación; VIF máx. 3.1; linealidad LR p = 0.024 (OR estable); EE UPM</td><td>Wald χ² = 213.3; LR global = 1862</td><td>1 (Wald); 18 (LR)</td><td>2.6e-48</td><td>— (fuera)</td><td>OR [2.06, 2.58]; UPM [1.93, 2.74]</td><td>OR = 2.30; pseudo-R² = 0.139</td><td>Se rechaza H₀</td></tr>
+<tr><td>H6</td><td>χ² de independencia 2×5 + residuos</td><td>mín. esperado 38.6; 0 % celdas &lt; 5</td><td>χ² = 20.31</td><td>4</td><td>4.3e-4</td><td>4.3e-4</td><td>V [0.068, 0.156]</td><td>V = 0.103</td><td>Se rechaza H₀</td></tr>
+</table>
+<p class="small">Fuente reproducible: <code>output/tablas/fase2_resumen_contrastes.csv</code>, generado por el notebook.
+Ninguna decisión “acepta” H₀: si no se rechaza, se concluye que no hay evidencia suficiente para rechazarla.</p>
+
+<p><strong>Por qué corregir.</strong> Con 5 pruebas a α = 0.05, la probabilidad de al menos un falso positivo llega a
+1 − 0.95⁵ ≈ 22.6 %.</p>
+<p><strong>Por qué Benjamini–Hochberg.</strong> BH controla la tasa de falsos descubrimientos, es menos conservadora que
+Bonferroni y es válida cuando las pruebas están positivamente correlacionadas, como estas, que comparten datos.</p>
+<p><strong>Por qué H5 queda fuera de la familia.</strong> No es una pregunta nueva: vuelve a estimar la asociación de H1
+ajustando por confusores. Aun incluyéndola (BH sobre las 6 pruebas), ninguna decisión cambia.</p>
+<p><strong>Confusores.</strong> El confusor principal es zona ↔ departamento, y H5 lo controla. Para H6 se evaluó el
+cambio en la mezcla de zonas.</p>
+
+<h2>6. Conclusión de la Fase 2</h2>
+<p><strong>Qué se sostiene.</strong> Se rechazan las seis H₀. En H6 solo se sostienen individualmente la baja del motivo
+económico y la suba de “otro”.</p>
+<p><strong>Implicancia para la pregunta.</strong></p>
+<ul>
+  <li>La inasistencia rural es 2.3 veces la urbana, y la brecha persiste al controlar departamento, edad y sexo
+  (OR ≈ 2.3).</li>
+  <li>Hay heterogeneidad departamental, de 1.9 % a 12.4 %, aunque el efecto global es débil.</li>
+  <li>Los motivos dependen de la zona, sobre todo por la falta de oferta educativa en el campo, y su composición en 2025
+  difiere de la de 2022–2024.</li>
+  <li>La edad se asocia positivamente con la inasistencia.</li>
+</ul>
+<p>Son asociaciones, no relaciones causales.</p>
+<p><strong>Limitaciones.</strong></p>
+<ol>
+  <li>Efecto de diseño ≈ 2.3 por UPM. Las sensibilidades con EE agrupados no cambian las conclusiones, pero no incorporan
+  los estratos ni las réplicas de la DGEEC.</li>
+  <li>Inferencia muestral sin ponderar (7.86 % frente a 7.44 % ponderado). El OR ponderado es similar.</li>
+  <li>No incluye Boquerón ni Alto Paraguay.</li>
+  <li>Con n grande, efectos pequeños resultan significativos. Con 408 no asistentes en 2025, H6 tiene poca potencia por
+  motivo.</li>
+  <li>Cortes transversales repetidos, no un panel.</li>
+  <li>Motivo autorreportado, con una agrupación decidida por el grupo.</li>
+  <li>Confusores no observados en H5.</li>
+  <li>Edad no lineal en el logit.</li>
+</ol>
+<p><strong>Hacia la Fase 3.</strong></p>
+<ul>
+  <li>Target: <code>no_asiste</code>, clasificación binaria desbalanceada (≈ 7.9 %).</li>
+  <li>Predictores:
+    <ul>
+      <li>edad, modelada de forma no lineal;</li>
+      <li>zona;</li>
+      <li>departamento;</li>
+      <li>sexo.</li>
+    </ul>
+  </li>
+  <li>Partición cronológica: entrenar con 2022–2024 y probar con 2025. H6 anticipa cierto corrimiento de distribución.</li>
+  <li>Línea base: clase mayoritaria y una logística solo con zona.</li>
+</ul>
+
+<h2>7. Reproducibilidad y uso de IA</h2>
+<p><strong>Orden de ejecución.</strong></p>
+<ol>
+  <li>Los CSV de la EPHC van en <code>data/raw/</code>.</li>
+  <li><code>notebooks/Fase1_DataScience_EPHC.ipynb</code> genera <code>data/processed/dataset_fase1.parquet</code>.</li>
+  <li><code>notebooks/Fase2_DataScience_EPHC.ipynb</code> calcula los contrastes, las figuras <code>F2_*</code> y la tabla
+  resumen. HTML en <code>output/Fase2.html</code>.</li>
+</ol>
+<p>Semilla = 42. Funciones auxiliares en <code>src/fase2_helpers.py</code>.</p>
+<p><strong>Uso de IA.</strong> Se usó un asistente de IA como apoyo para reorganizar el notebook, implementar la
+verificación de supuestos y las sensibilidades, y revisar la redacción. El grupo verificó cada estadístico contra las
+salidas de scipy y statsmodels. Las decisiones metodológicas y la interpretación son del grupo.</p>
+</body></html>
